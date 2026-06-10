@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Expense Tracker - Login</title>
+	<link href="/css/lib/bootstrap/bootstrap5.css" rel="stylesheet">
+	<link href="/css/lib/bootstrap/icons.min.css" rel="stylesheet">
+	<style>
+		body {
+			background: #f0f2f5;
+			min-height: 100vh;
+		}
+		.auth-card {
+			width: 100%;
+			max-width: 420px;
+			border: none;
+			border-radius: 16px;
+		}
+		.brand-icon {
+			width: 48px;
+			height: 48px;
+			background: #6c5ce7;
+			border-radius: 12px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+		.btn-primary {
+			background: #6c5ce7;
+			border-color: #6c5ce7;
+		}
+		.btn-primary:hover {
+			background: #5a4bd1;
+			border-color: #5a4bd1;
+		}
+		.form-control:focus {
+			border-color: #6c5ce7;
+			box-shadow: 0 0 0 0.2rem rgba(108, 92, 231, 0.2);
+		}
+		.input-group-text {
+			background: #f8f9fa;
+			border-right: none;
+		}
+		.input-group .form-control {
+			border-left: none;
+		}
+		.input-group .form-control:focus {
+			border-left: none;
+		}
+		.divider {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			color: #adb5bd;
+			font-size: 13px;
+		}
+		.divider::before, .divider::after {
+			content: '';
+			flex: 1;
+			border-top: 1px solid #dee2e6;
+		}
+		.btn-social {
+			border: 1px solid #dee2e6;
+			background: #fff;
+			color: #333;
+			font-size: 14px;
+			padding: 8px;
+			border-radius: 8px;
+			transition: background 0.15s;
+		}
+		.btn-social:hover {
+			background: #f8f9fa;
+		}
+		.toggle-pwd {
+			border-left: none;
+			background: #f8f9fa;
+			cursor: pointer;
+		}
+		.toggle-pwd:hover {
+			background: #e9ecef;
+		}
+		a.link-purple {
+			color: #6c5ce7;
+			text-decoration: none;
+		}
+		a.link-purple:hover {
+			text-decoration: underline;
+		}
+	</style>
+</head>
+<body>
+
+<div class="container vh-100 d-flex justify-content-center align-items-center">
+	<div class="card shadow-sm auth-card p-4">
+
+		<div class="d-flex align-items-center gap-3 mb-4">
+			<div class="brand-icon">
+				<i class="bi bi-bar-chart-line-fill text-white fs-5"></i>
+			</div>
+			<div>
+				<h5 class="mb-0 fw-semibold">ExpenseTracker</h5>
+				<small class="text-muted">Sign in to your account</small>
+			</div>
+		</div>
+
+		<div id="toast-box"></div>
+
+		<form id="loginForm" novalidate>
+
+			<div class="mb-3">
+				<label class="form-label fw-medium">Email</label>
+				<div class="input-group">
+					<span class="input-group-text"><i class="bi bi-envelope text-muted"></i></span>
+					<input type="email" class="form-control" id="email" placeholder="you@example.com" required>
+				</div>
+				<div class="invalid-feedback d-block" id="email-error"></div>
+			</div>
+
+			<div class="mb-2">
+				<label class="form-label fw-medium">Password</label>
+				<div class="input-group">
+					<span class="input-group-text"><i class="bi bi-lock text-muted"></i></span>
+					<input type="password" class="form-control" id="password" placeholder="Enter password" required>
+					<button class="btn toggle-pwd border" type="button" id="togglePwd">
+						<i class="bi bi-eye" id="eyeIcon"></i>
+					</button>
+				</div>
+				<div class="invalid-feedback d-block" id="password-error"></div>
+			</div>
+
+			<div class="d-flex justify-content-between align-items-center mb-3">
+				<div class="form-check">
+					<input class="form-check-input" type="checkbox" id="remember">
+					<label class="form-check-label text-muted small" for="remember">Remember me</label>
+				</div>
+				<a href="#" class="link-purple small" id="forgotLink">Forgot password?</a>
+			</div>
+
+			<button type="submit" class="btn btn-primary w-100 py-2 fw-medium">
+				<i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+			</button>
+
+		</form>
+
+
+		<p class="text-center text-muted small mb-">
+			Don't have an account?
+			<a href="/register" class="link-purple fw-medium">Register</a>
+		</p>
+
+	</div>
+</div>
+
+<script src="/js/lib/jquery/jquery.js"></script>
+<script src="/js/login.js"></script>
+
+</body>
+</html>
